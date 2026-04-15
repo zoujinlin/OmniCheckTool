@@ -338,15 +338,9 @@ class App(_BASE_CLASS):  # type: ignore[valid-type,misc]
     def _on_copy_hash(self, hash_value: str) -> None:
         """Copy *hash_value* to system clipboard."""
         copy_to_clipboard(hash_value, root=self)
-        # Brief visual feedback.
-        self.after(
-            0,
-            lambda: self._result_panel._copy_btn.configure(text="Copied!"),
-        )
-        self.after(
-            1500,
-            lambda: self._result_panel._copy_btn.configure(text="Copy to Clipboard"),
-        )
+        # Brief visual feedback via public API.
+        self.after(0, self._result_panel.set_copy_button_text, "Copied!")
+        self.after(1500, self._result_panel.set_copy_button_text, "Copy to Clipboard")
 
     # ==================================================================
     # Lifecycle

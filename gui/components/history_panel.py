@@ -197,7 +197,7 @@ class HistoryPanel(ctk.CTkFrame):
             ).pack(side="left", padx=(0, 4))
 
             # Status icon
-            colour = (
+            color = (
                 "#2DC653"
                 if entry.matched is True
                 else "#E53935"
@@ -208,7 +208,7 @@ class HistoryPanel(ctk.CTkFrame):
                 row_frame,
                 text=entry.status_icon,
                 font=ctk.CTkFont(size=13),
-                text_color=colour,
+                text_color=color,
                 width=self._COLUMNS[3][1],
                 anchor="center",
             ).pack(side="left", padx=(0, 4))

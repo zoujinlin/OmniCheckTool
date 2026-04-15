@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Callable, Optional
 
 import customtkinter as ctk
 
@@ -25,7 +25,7 @@ class ResultPanel(ctk.CTkFrame):
     def __init__(
         self,
         master: ctk.CTkBaseClass,
-        on_copy: Optional[callable] = None,  # type: ignore[type-arg]
+        on_copy: Optional[Callable[[str], None]] = None,
         **kwargs: object,
     ) -> None:
         super().__init__(master, corner_radius=12, **kwargs)  # type: ignore[arg-type]
@@ -178,6 +178,10 @@ class ResultPanel(ctk.CTkFrame):
     def _handle_copy(self) -> None:
         if self._on_copy and self._hash_value:
             self._on_copy(self._hash_value)
+
+    def set_copy_button_text(self, text: str) -> None:
+        """Update the label on the Copy to Clipboard button."""
+        self._copy_btn.configure(text=text)
 
     @property
     def hash_value(self) -> str:
